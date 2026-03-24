@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda 2026 - Portal da Inspeção</title>
+    
+   
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+           
+            --brand-main-dark: #000000;
+            
+          
+            --brand-dark-text: #000000; 
+            
+            
+            --brand-highlight: #21c21e;
+            
+            --text-main: #000000;      
+            --bg-light: #f6fcf6;        
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 10px 5%; 
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--brand-highlight);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .nav-logo img {
+            max-height: 60px; 
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--brand-main-dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-highlight);
+        }
+
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--brand-main-dark);
+        }
+
+        
+        .hero {
+            
+            background-color: #000000;
+            background-image: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 20px 120px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: var(--brand-highlight);
+        }
+
+        .hero-badge {
+            background-color: var(--brand-highlight);
+            color: #fff; 
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            color: #ffffff; 
+        }
+
+        .hero span {
+            color: var(--brand-highlight);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 750px;
+            margin: 0 auto 40px auto;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        
+        .agenda-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-size: 2.4rem;
+            color: var(--brand-dark-text);
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .section-header .divider {
+            width: 80px;
+            height: 6px;
+            background-color: var(--brand-highlight);
+            margin: 0 auto;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+        }
+
+        
+        .training-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border-top: 6px solid var(--brand-main-dark);
+        }
+
+        .training-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(10, 59, 10, 0.15);
+            border-top-color: var(--brand-highlight);
+        }
+
+        .card-date-strip {
+            background-color: #f8f9fa;
+            color: var(--brand-dark-text);
+            padding: 15px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .card-date-strip i {
+            color: var(--brand-highlight);
+        }
+
+        .card-content {
+            padding: 35px 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card-icon-circle {
+            width: 80px;
+            height: 80px;
+            background-color: var(--white);
+            border: 2px solid #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+        
+        .training-card:hover .card-icon-circle {
+            border-color: var(--brand-highlight);
+            background-color: rgba(33, 194, 30, 0.05);
+        }
+
+        .card-icon-circle i {
+            font-size: 2rem;
+            color: var(--brand-main-dark);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--brand-dark-text);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        
+        .btn-outline {
+            margin-top: auto;
+            background-color: var(--white);
+            border: 2px solid var(--brand-main-dark);
+            color: var(--brand-main-dark);
+            padding: 12px 30px;
+            font-weight: 700;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s;
+            width: 100%;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--brand-main-dark);
+            color: var(--white);
+            border-color: var(--brand-main-dark);
+        }
+
+        
+        .cta-section {
+            background-color: var(--brand-main-dark);
+            color: var(--white);
+            padding: 90px 20px;
+            text-align: center;
+        }
+
+        .cta-btn-primary {
+            background-color: var(--brand-highlight);
+            color: var(--white);
+            font-size: 1.2rem;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, background-color 0.2s;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 35px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn-primary:hover {
+            transform: translateY(-3px);
+            background-color: #000000; 
+        }
+
+        
+        footer {
+            background-color: #000000; 
+            color: #ffffff;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 5px solid var(--brand-highlight);
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .footer-logo span { color: var(--brand-highlight); }
+
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .section-header h2 { font-size: 1.8rem; }
+            
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background-color: var(--white);
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                text-align: center;
+                border-top: 1px solid #eee;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <nav class="navbar">
+        <a href="#" class="nav-logo">
+            <img src="https://portaldainspecao.com/wp-content/uploads/2020/06/WhatsApp-Image-2020-06-01-at-18.03.31.jpeg" alt="Logo Portal da Inspeção">
+        </a>
+        
+       
+        <div class="hamburger" id="hamburger-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="nav-links" id="nav-menu">
+              <a href=" https://portaldainspecao.com/agenda-de-treinamentos-2026/">Home</a>
+            <a href="https://portaldainspecao.com/cursos/">Cursos</a>
+            <a href="https://portaldainspecao.com/blog/">Blog</a>
+            <a href="https://portaldainspecao.com/a-empresa/">Sobre Nós</a>
+            <a href="https://portaldainspecao.com/"style="color: var(--brand-highlight);">Área do Aluno</a>
+        </div>
+    </nav>
+
+   
+    <section class="hero">
+        <div class="hero-badge">Planejamento 2026</div>
+        <h1>TREINAMENTOS PRESENCIAIS <br><span>PORTAL DA INSPEÇÃO</span></h1>
+        <p>A excelência técnica que formou centenas de profissionais online, agora em imersões práticas no nosso Centro de Treinamento.</p>
+        <a href="#agenda" class="cta-btn-primary">VER AGENDA COMPLETA</a>
+    </section>
+
+    
+    <section id="agenda" class="agenda-section">
+        <div class="section-header">
+            <h2>Agenda Inicial 2026</h2>
+            <div class="divider"></div>
+            <p style="margin-top: 20px;">Garanta sua evolução profissional com instrutores que vivem o chão de fábrica.</p>
+        </div>
+
+        <div class="cards-grid">
+            
+           
+            <div class="training-card">
+                <div class="card-date-strip">
+                    <i class="far fa-calendar-alt"></i> 19 e 20 de Março
+                </div>
+                <div class="card-content">
+                    <div class="card-icon-circle">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="card-title">Especialista em Manutenção de Rolamentos</h3>
+                    <p class="card-desc">Técnicas avançadas de montagem, desmontagem e análise de falhas para maximizar a vida útil dos ativos.</p>
+                    <a href=" https://portaldainspecao.com/presencial-especialista-rolamentos/"target="_blank" class="btn-outline">Mais Informações</a>
+                </div>
+            </div>
+
+            <div class="training-card">
+                <div class="card-date-strip">
+                    <i class="far fa-calendar-alt"></i> 24 A 26 DE MARÇO
+                </div>
+                <div class="card-content">
+                    <div class="card-icon-circle">
+                        <i class="fas fa-oil-can"></i>
+                    </div>
+                    <h3 class="card-title">Lubrificação Avançada</h3>
+                    <p class="card-desc">Domine a tribologia e as melhores práticas de lubrificação centrada em confiabilidade.</p>
+                    <a href="https://portaldainspecao.com/presencial-lubrificacao/" class="btn-outline">Mais Informações</a>
+                </div>
+            </div>
+
+            
+            <div class="training-card">
+                <div class="card-date-strip">
+                    <i class="far fa-calendar-alt"></i> 21 A 23 DE ABRIL
+                </div>
+                <div class="card-content">
+                    <div class="card-icon-circle">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="card-title">Academia da Inspeção</h3>
+                    <p class="card-desc">O curso definitivo para formar inspetores de alta performance, com foco em sensitiva e preditiva.</p>
+                    <a href="https://portaldainspecao.com/presencial-academia-da-inspecao/" class="btn-outline">Mais Informações</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+   
+    <section id="contato" class="cta-section">
+        <div style="max-width: 700px; margin: 0 auto;">
+            <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 20px; color: #ffffff;">VAGAS LIMITADAS</h2>
+            <p style="font-size: 1.2rem; opacity: 0.9;">As turmas presenciais terão um número reduzido de participantes para garantir a qualidade do ensino prático.</p>
+            <p style="margin-bottom: 10px; font-size: 1rem; margin-top: 15px;">Cadastre-se para receber prioridade na inscrição.</p>
+            
+            <a href="https://wa.me/5531971367681?text=Ol%C3%A1%2C%20estava%20no%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20treinamentos%20presenciais." class="cta-btn-primary">QUERO ENTRAR NA LISTA VIP</a>
+        </div>
+    </section>
+
+    
+    <footer>
+        <div class="footer-logo">PORTAL DA <span>INSPEÇÃO</span></div>
+        <p>&copy; 2026 Todos os direitos reservados.</p>
+        <p style="font-size: 0.8rem; margin-top: 15px;">Transformando a manutenção industrial através do conhecimento.</p>
+    </footer>
+
+    
+    <script>
+        const hamburger = document.getElementById('hamburger-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
